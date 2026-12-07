@@ -1,0 +1,229 @@
+﻿(function () {
+  "use strict";
+
+  var DEFAULT_ROUTE = "proyectos";
+
+  var routes = {
+    proyectos: {
+      title: "Proyectos",
+      render: renderProjects
+    },
+    "sobre-mi": {
+      title: "Sobre mí",
+      render: renderAbout
+    }
+  };
+
+  var projects = [
+    {
+      number: "01",
+      title: "[Título del proyecto]",
+      description: "[Breve descripción del proyecto]",
+      slug: "proyecto-1"
+    },
+    {
+      number: "02",
+      title: "[Título del proyecto]",
+      description: "[Breve descripción del proyecto]",
+      slug: "proyecto-2"
+    },
+    {
+      number: "03",
+      title: "[Título del proyecto]",
+      description: "[Breve descripción del proyecto]",
+      slug: "proyecto-3"
+    },
+    {
+      number: "04",
+      title: "[Título del proyecto]",
+      description: "[Breve descripción del proyecto]",
+      slug: "proyecto-4"
+    }
+  ];
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function renderProjects() {
+    var projectItems = projects
+      .map(function (project) {
+        return (
+          '<article class="project-item">' +
+            '<a class="project-link" href="#proyectos/' +
+              escapeHtml(project.slug) +
+            '" data-route="proyectos" data-slug="' +
+              escapeHtml(project.slug) +
+            '" aria-label="Ver proyecto: ' +
+              escapeHtml(project.title) +
+            '">' +
+              '<div class="project-media">' +
+                '<div class="project-placeholder" aria-hidden="true">' +
+                  '<span class="project-index">' + escapeHtml(project.number) + "</span>" +
+                "</div>" +
+                '<div class="project-overlay">' +
+                  '<p class="project-overlay-title">' + escapeHtml(project.title) + "</p>" +
+                  '<p class="project-overlay-text">' + escapeHtml(project.description) + "</p>" +
+                "</div>" +
+              "</div>" +
+            "</a>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    return (
+      '<div class="page page-work">' +
+        '<section class="intro" aria-labelledby="intro-title">' +
+          '<h1 id="intro-title" class="intro-role">Diseñador UI/UX</h1>' +
+        "</section>" +
+        '<section class="projects" aria-label="Proyectos">' +
+          '<div class="project-list">' +
+            projectItems +
+          "</div>" +
+        "</section>" +
+      "</div>"
+    );
+  }
+
+  function renderAbout() {
+    return (
+      '<div class="page page-about">' +
+        '<section class="about-intro" aria-labelledby="about-title">' +
+          '<p class="eyebrow">Sobre mí</p>' +
+          '<h1 id="about-title" class="page-title">Hola, soy Ramón Céspedes.</h1>' +
+        "</section>" +
+        '<div class="about-layout">' +
+          '<figure class="portrait">' +
+            '<div class="portrait-media">' +
+              '<div class="portrait-placeholder" role="img" aria-label="Retrato pendiente">' +
+                "<span>Fotografía</span>" +
+              "</div>" +
+            "</div>" +
+            '<figcaption class="portrait-caption">Ramón Céspedes — [Ciudad / Ubicación]</figcaption>' +
+          "</figure>" +
+          '<div class="about-body">' +
+            '<p class="lead">[Una introducción personal breve. Quién eres, qué te mueve y cuál es tu enfoque profesional.]</p>' +
+            '<div class="about-text">' +
+              "<p>[Párrafo de biografía. Tu trayectoria, formación o experiencia relevante. Mantén un tono cercano y claro.]</p>" +
+              "<p>[Párrafo sobre tu forma de trabajar, intereses o el tipo de proyectos que buscas. Este texto es un marcador y debe reemplazarse.]</p>" +
+            "</div>" +
+            '<dl class="details">' +
+              '<dt class="detail-label">Ubicación</dt>' +
+              '<dd class="detail-value">[Ciudad, País]</dd>' +
+              '<dt class="detail-label">Enfoque</dt>' +
+              '<dd class="detail-value">Diseño UI / UX</dd>' +
+              '<dt class="detail-label">Contacto</dt>' +
+              '<dd class="detail-value"><a href="mailto:tu@email.com">tu@email.com</a></dd>' +
+            "</dl>" +
+          "</div>" +
+        "</div>" +
+      "</div>"
+    );
+  }
+
+  function parseHash(hash) {
+    var clean = (hash || "").replace(/^#\/?/, "").trim();
+    var parts = clean.split("/").filter(Boolean);
+    var name = parts[0] || DEFAULT_ROUTE;
+    var slug = parts[1] || null;
+    return { name: name, slug: slug };
+  }
+
+  function getRoute() {
+    var parsed = parseHash(window.location.hash);
+    if (!routes[parsed.name]) {
+      return { name: DEFAULT_ROUTE, slug: null, known: false };
+    }
+    return { name: parsed.name, slug: parsed.slug, known: true };
+  }
+
+  function setActiveNav(routeName) {
+    var links = document.querySelectorAll(".site-nav .nav-link[data-route]");
+    links.forEach(function (link) {
+      var isActive = link.getAttribute("data-route") === routeName;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function updateTitle(route) {
+    var base = "Ramón Céspedes";
+    var routeConfig = routes[route.name];
+    document.title = routeConfig ? base + " — " + routeConfig.title : base;
+  }
+
+  function renderRoute() {
+    var app = document.getElementById("app");
+    if (!app) return;
+
+    var route = getRoute();
+
+    if (!route.known) {
+      window.location.hash = "#" + DEFAULT_ROUTE;
+      return;
+    }
+
+    var routeConfig = routes[route.name];
+    var html = routeConfig.render(route.slug);
+
+    app.classList.add("is-leaving");
+
+    window.setTimeout(function () {
+      app.innerHTML = html;
+      app.classList.remove("is-leaving");
+      setActiveNav(route.name);
+      updateTitle(route);
+      app.focus({ preventScroll: false });
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }, 120);
+  }
+
+  function handleHashChange() {
+    renderRoute();
+  }
+
+  function handleDocumentClick(event) {
+    var link = event.target.closest("a[data-route]");
+    if (!link) return;
+
+    var routeName = link.getAttribute("data-route");
+    var slug = link.getAttribute("data-slug");
+    if (!routes[routeName]) return;
+
+    if (slug) {
+      event.preventDefault();
+      if (window.location.hash !== "#proyectos") {
+        window.location.hash = "#proyectos";
+      }
+      return;
+    }
+  }
+
+  function init() {
+    document.addEventListener("click", handleDocumentClick);
+    window.addEventListener("hashchange", handleHashChange);
+
+    if (!window.location.hash) {
+      window.location.hash = "#" + DEFAULT_ROUTE;
+      return;
+    }
+
+    renderRoute();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
