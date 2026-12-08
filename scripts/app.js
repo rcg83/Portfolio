@@ -17,27 +17,31 @@
   var projects = [
     {
       number: "01",
-      title: "[Título del proyecto]",
+      title: "PulpSurvival",
       description: "[Breve descripción del proyecto]",
-      slug: "proyecto-1"
+      slug: "pulpsurvival",
+      image: "assets/images/PulpSurvival.png"
     },
     {
       number: "02",
-      title: "[Título del proyecto]",
+      title: "GrowRead",
       description: "[Breve descripción del proyecto]",
-      slug: "proyecto-2"
+      slug: "growread",
+      image: "assets/images/GrowRead.png"
     },
     {
       number: "03",
-      title: "[Título del proyecto]",
+      title: "MyBoard",
       description: "[Breve descripción del proyecto]",
-      slug: "proyecto-3"
+      slug: "myboard",
+      image: "assets/images/MyBoard.png"
     },
     {
       number: "04",
-      title: "[Título del proyecto]",
+      title: "BlackKing",
       description: "[Breve descripción del proyecto]",
-      slug: "proyecto-4"
+      slug: "blackking",
+      image: "assets/images/BlackKing.png"
     }
   ];
 
@@ -66,6 +70,9 @@
                 '<div class="project-placeholder" aria-hidden="true">' +
                   '<span class="project-index">' + escapeHtml(project.number) + "</span>" +
                 "</div>" +
+                (project.image
+                  ? '<img class="project-image" src="' + escapeHtml(project.image) + '" alt="Portada de ' + escapeHtml(project.title) + '" loading="lazy">'
+                  : "") +
                 '<div class="project-overlay">' +
                   '<p class="project-overlay-title">' + escapeHtml(project.title) + "</p>" +
                   '<p class="project-overlay-text">' + escapeHtml(project.description) + "</p>" +
@@ -79,9 +86,6 @@
 
     return (
       '<div class="page page-work">' +
-        '<section class="intro" aria-labelledby="intro-title">' +
-          '<h1 id="intro-title" class="intro-role">Diseñador UI/UX</h1>' +
-        "</section>" +
         '<section class="projects" aria-label="Proyectos">' +
           '<div class="project-list">' +
             projectItems +
