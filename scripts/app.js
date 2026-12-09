@@ -95,11 +95,10 @@
     );
   }
 
-  function renderAbout() {
+    function renderAbout() {
     return (
       '<div class="page page-about">' +
         '<section class="about-intro" aria-labelledby="about-title">' +
-          '<p class="eyebrow">Sobre mí</p>' +
           '<h1 id="about-title" class="page-title">Hola, soy Ramón Céspedes.</h1>' +
         "</section>" +
         '<div class="about-layout">' +
@@ -109,13 +108,14 @@
                 "<span>Fotografía</span>" +
               "</div>" +
             "</div>" +
-            '<figcaption class="portrait-caption">Ramón Céspedes — [Ciudad / Ubicación]</figcaption>' +
+            '<figcaption class="portrait-caption">Ramón Céspedes - [Ciudad / Ubicación]</figcaption>' +
           "</figure>" +
           '<div class="about-body">' +
-            '<p class="lead">[Una introducción personal breve. Quién eres, qué te mueve y cuál es tu enfoque profesional.]</p>' +
+            '<p class="lead">Me dedico al diseño de interfaces y a mejorar la experiencia de usuario.</p>' +
             '<div class="about-text">' +
-              "<p>[Párrafo de biografía. Tu trayectoria, formación o experiencia relevante. Mantén un tono cercano y claro.]</p>" +
-              "<p>[Párrafo sobre tu forma de trabajar, intereses o el tipo de proyectos que buscas. Este texto es un marcador y debe reemplazarse.]</p>" +
+              "<p>Me gusta huir de lo genérico y buscar soluciones visuales que encuentren el equilibrio entre estética y funcionalidad. Busco que cada decisión de diseño tenga sentido dentro del producto y que exista coherencia entre lo que ofrece y cómo se presenta.</p>" +
+              "<p>Me gusta ir un poco más allá, aportando ese punto de personalidad que hace que cada diseño sea reconocible y diferente.</p>" +
+              "<p>Me motiva enfrentarme a nuevos retos de diseño, probar diferentes enfoques y seguir aprendiendo.</p>" +
             "</div>" +
             '<dl class="details">' +
               '<dt class="detail-label">Ubicación</dt>' +
@@ -197,6 +197,29 @@
   }
 
   function handleDocumentClick(event) {
+    var projectLink = event.target.closest(".project-link[data-slug]");
+
+    if (projectLink) {
+      var isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+      if (isTouch) {
+        if (!projectLink.classList.contains("is-touch-open")) {
+          event.preventDefault();
+          var openLinks = document.querySelectorAll(".project-link.is-touch-open");
+          openLinks.forEach(function (openLink) {
+            openLink.classList.remove("is-touch-open");
+          });
+          projectLink.classList.add("is-touch-open");
+          return;
+        }
+        return;
+      }
+    } else {
+      var openLinks = document.querySelectorAll(".project-link.is-touch-open");
+      openLinks.forEach(function (openLink) {
+        openLink.classList.remove("is-touch-open");
+      });
+    }
+
     var link = event.target.closest("a[data-route]");
     if (!link) return;
 
