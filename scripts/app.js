@@ -213,7 +213,64 @@
     }
   }
 
+  function setupMenu() {
+    var toggle = document.querySelector(".menu-toggle");
+    var nav = document.querySelector(".site-nav");
+    if (!toggle || !nav) return;
+
+    function openMenu() {
+      toggle.classList.add("is-open");
+      nav.classList.add("is-open");
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "Cerrar menú");
+      document.body.classList.add("nav-open");
+    }
+
+    function closeMenu() {
+      toggle.classList.remove("is-open");
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Abrir menú");
+      document.body.classList.remove("nav-open");
+    }
+
+    toggle.addEventListener("click", function () {
+      if (nav.classList.contains("is-open")) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    nav.addEventListener("click", function (event) {
+      var link = event.target.closest("a[data-route]");
+      if (link) {
+        closeMenu();
+      }
+    });
+
+    var brand = document.querySelector(".brand");
+    if (brand) {
+      brand.addEventListener("click", function () {
+        closeMenu();
+      });
+    }
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 680) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    });
+  }
+
   function init() {
+    setupMenu();
     document.addEventListener("click", handleDocumentClick);
     window.addEventListener("hashchange", handleHashChange);
 

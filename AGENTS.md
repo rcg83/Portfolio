@@ -7,6 +7,7 @@
   - `index.html`: header (brand + roles) and `<main id="app">`.
   - `scripts/app.js`: hash router (`#proyectos` default, `#sobre-mi`); `projects` array ({number,title,description,slug,image}); renders via string templates + `escapeHtml()`.
   - `styles/main.css`: CSS variables, sticky header/layout, project cards `.project-media` (aspect-ratio `14/8`, image cover + hover/overlay), `.site-main` with no top padding.
+- Design: font = Lexend (light/300) everywhere; accent `--accent: #7C90CB` used for active nav item and brand role lines.
 - Assets: `assets/images/PulpSurvival.png`, `GrowRead.png`, `MyBoard.png`, `BlackKing.png` (mapped 1-4 in `projects`).
 
 ## Workflow (steps)

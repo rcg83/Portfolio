@@ -7,7 +7,7 @@
   <title>Ramón Céspedes - Portafolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
@@ -17,9 +17,13 @@
         <a class="brand" href="#proyectos" data-route="proyectos" aria-label="Inicio">
           <span class="brand-name">Ramón Céspedes</span>
           <span class="brand-role">Diseñador UI/UX</span>
-          <span class="brand-role">Desarrollador Frontend</span>
+          <span class="brand-role">Programador Frontend</span>
         </a>
-        <nav class="site-nav" aria-label="Navegación principal">
+        <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav">
+          <span class="menu-toggle-line"></span>
+          <span class="menu-toggle-line"></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
           <a class="nav-link" href="#proyectos" data-route="proyectos">Proyectos</a>
           <a class="nav-link" href="#sobre-mi" data-route="sobre-mi">Sobre mí</a>
         </nav>
