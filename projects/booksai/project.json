@@ -1,8 +1,9 @@
 {
   "name": "Booksai",
   "description": "Aplicación móvil de seguimiento de lectura donde tu constancia diaria mantiene con vida un bonsái directamente en el icono de la app de tu teléfono.",
-  "cover": "assets/images/GrowRead.png",
+  "cover": "projects/booksai/slides/01 Portada.png",
   "slides": [
-    "GrowRead.png"
+    "01 Portada.png",
+    "02.png"
   ]
 }

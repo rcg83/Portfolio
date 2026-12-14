@@ -1,8 +1,9 @@
 {
   "name": "BlackKing",
   "description": "Videojuego 2D de acción en tiempo real desarrollado con Unity.",
-  "cover": "assets/images/BlackKing.png",
+  "cover": "projects/blackking/slides/01 Portada.png",
   "slides": [
-    "BlackKing.png"
+    "01 Portada.png",
+    "02.png"
   ]
 }
