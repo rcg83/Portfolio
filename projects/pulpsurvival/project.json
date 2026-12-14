@@ -1,6 +1,6 @@
 {
   "name": "PulpSurvival",
-  "description": "[Breve descripción del proyecto]",
+  "description": "Aplicación web de historias interactivas de supervivencia donde tu comprensión lectora es lo que más importa para seguir con vida.",
   "cover": "assets/images/PulpSurvival.png",
   "slides": [
     "PulpSurvival.png"

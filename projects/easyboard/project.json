@@ -1,6 +1,6 @@
 {
   "name": "EasyBoard",
-  "description": "[Breve descripción del proyecto]",
+  "description": "Aplicación web que permite visualizar las métricas más importantes de tu negocio de forma simple e intuitiva.",
   "cover": "assets/images/MyBoard.png",
   "slides": [
     "MyBoard.png"
