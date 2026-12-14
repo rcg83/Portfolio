@@ -50,7 +50,7 @@
                   '<span class="project-index">' + escapeHtml(number) + "</span>" +
                 "</div>" +
                 (project.cover
-                  ? '<img class="project-image" src="' + escapeHtml(project.cover) + '" alt="Portada de ' + escapeHtml(project.name) + '" loading="lazy">'
+                  ? '<img class="project-image" src="' + escapeHtml(encodeURI(project.cover)) + '" alt="Portada de ' + escapeHtml(project.name) + '" loading="lazy">'
                   : "") +
                 '<div class="project-overlay">' +
                   '<p class="project-overlay-title">' + escapeHtml(project.name) + "</p>" +
@@ -78,10 +78,9 @@
     var project = getProjectBySlug(slug);
     if (!project) {
       return (
-        '<div class="page page-project">' +
+        '<div class="page page-project page-project-detail">' +
           '<section class="project-detail" aria-label="Proyecto no encontrado">' +
             '<a class="back-link" href="#proyectos" data-route="proyectos">\u2190 Proyectos</a>' +
-            '<h1 class="page-title project-detail-title">Proyecto no encontrado</h1>' +
           "</section>" +
         "</div>"
       );
@@ -92,9 +91,9 @@
       ? '<div class="project-slides">' +
           slides
             .map(function (src, index) {
-              var slideSrc = "projects/" + project.slug + "/slides/" + src;
+              var slideSrc = src.indexOf("/") !== -1 ? src : "projects/" + project.slug + "/slides/" + src;
               return (
-                '<img class="project-slide" src="' + escapeHtml(slideSrc) + '" alt="' +
+                '<img class="project-slide" src="' + escapeHtml(encodeURI(slideSrc)) + '" alt="' +
                   escapeHtml(project.name) + " - diapositiva " + (index + 1) +
                 '" loading="lazy">'
               );
@@ -104,13 +103,8 @@
       : '<p class="project-slides-empty">Diapositivas pr\u00f3ximamente.</p>';
 
     return (
-      '<div class="page page-project">' +
+      '<div class="page page-project page-project-detail">' +
         '<section class="project-detail" aria-label="' + escapeHtml(project.name) + '">' +
-          '<div class="project-detail-header">' +
-            '<a class="back-link" href="#proyectos" data-route="proyectos">\u2190 Proyectos</a>' +
-            '<h1 class="page-title project-detail-title">' + escapeHtml(project.name) + "</h1>" +
-            '<p class="project-detail-description">' + escapeHtml(project.description) + "</p>" +
-          "</div>" +
           slidesHtml +
         "</section>" +
       "</div>"
@@ -169,10 +163,13 @@
     return { name: parsed.name, slug: parsed.slug, known: true };
   }
 
-  function setActiveNav(routeName) {
+  function setActiveNav(routeName, projectName) {
     var links = document.querySelectorAll(".site-nav .nav-link[data-route]");
     links.forEach(function (link) {
-      var isActive = link.getAttribute("data-route") === routeName;
+      var isProjectLink = link.id === "nav-projects-link";
+      var isActive = isProjectLink
+        ? (routeName === "proyectos" && !projectName)
+        : (link.getAttribute("data-route") === routeName);
       link.classList.toggle("is-active", isActive);
       if (isActive) {
         link.setAttribute("aria-current", "page");
@@ -180,6 +177,26 @@
         link.removeAttribute("aria-current");
       }
     });
+
+    var projectsLink = document.getElementById("nav-projects-link");
+    var projectNameEl = document.getElementById("nav-project-name");
+    if (projectsLink && projectNameEl) {
+      if (projectName) {
+        projectsLink.textContent = "Proyectos:";
+        projectNameEl.textContent = projectName;
+        projectNameEl.hidden = false;
+        projectNameEl.removeAttribute("aria-hidden");
+        projectNameEl.classList.add("is-active");
+        projectNameEl.setAttribute("aria-current", "location");
+      } else {
+        projectsLink.textContent = "Proyectos";
+        projectNameEl.textContent = "";
+        projectNameEl.hidden = true;
+        projectNameEl.setAttribute("aria-hidden", "true");
+        projectNameEl.classList.remove("is-active");
+        projectNameEl.removeAttribute("aria-current");
+      }
+    }
   }
 
   function updateTitle(route) {
@@ -204,8 +221,9 @@
       return;
     }
 
+    var isProjectDetail = route.name === "proyectos" && !!route.slug;
     var html;
-    if (route.name === "proyectos" && route.slug) {
+    if (isProjectDetail) {
       html = renderProjectDetail(route.slug);
     } else {
       html = routes[route.name].render(route.slug);
@@ -214,9 +232,16 @@
     app.classList.add("is-leaving");
 
     window.setTimeout(function () {
+      var activeProjectName = null;
+      if (isProjectDetail) {
+        var activeProject = getProjectBySlug(route.slug);
+        activeProjectName = activeProject ? activeProject.name : null;
+      }
+
       app.innerHTML = html;
       app.classList.remove("is-leaving");
-      setActiveNav(route.name);
+      app.classList.toggle("is-project-detail", isProjectDetail);
+      setActiveNav(route.name, activeProjectName);
       updateTitle(route);
       app.focus({ preventScroll: false });
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
