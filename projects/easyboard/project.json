@@ -1,0 +1,8 @@
+{
+  "name": "EasyBoard",
+  "description": "[Breve descripción del proyecto]",
+  "cover": "assets/images/MyBoard.png",
+  "slides": [
+    "MyBoard.png"
+  ]
+}

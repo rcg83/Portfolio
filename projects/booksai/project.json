@@ -1,0 +1,8 @@
+{
+  "name": "Booksai",
+  "description": "[Breve descripción del proyecto]",
+  "cover": "assets/images/GrowRead.png",
+  "slides": [
+    "GrowRead.png"
+  ]
+}

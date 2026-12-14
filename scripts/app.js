@@ -1,7 +1,8 @@
-﻿(function () {
+(function () {
   "use strict";
 
   var DEFAULT_ROUTE = "proyectos";
+  var projects = [];
 
   var routes = {
     proyectos: {
@@ -9,41 +10,10 @@
       render: renderProjects
     },
     "sobre-mi": {
-      title: "Sobre mí",
+      title: "Sobre m\u00ed",
       render: renderAbout
     }
   };
-
-  var projects = [
-    {
-      number: "01",
-      title: "PulpSurvival",
-      description: "[Breve descripción del proyecto]",
-      slug: "pulpsurvival",
-      image: "assets/images/PulpSurvival.png"
-    },
-    {
-      number: "02",
-      title: "GrowRead",
-      description: "[Breve descripción del proyecto]",
-      slug: "growread",
-      image: "assets/images/GrowRead.png"
-    },
-    {
-      number: "03",
-      title: "MyBoard",
-      description: "[Breve descripción del proyecto]",
-      slug: "myboard",
-      image: "assets/images/MyBoard.png"
-    },
-    {
-      number: "04",
-      title: "BlackKing",
-      description: "[Breve descripción del proyecto]",
-      slug: "blackking",
-      image: "assets/images/BlackKing.png"
-    }
-  ];
 
   function escapeHtml(value) {
     return String(value)
@@ -54,9 +24,18 @@
       .replace(/'/g, "&#39;");
   }
 
+  function getProjectBySlug(slug) {
+    for (var i = 0; i < projects.length; i++) {
+      if (projects[i].slug === slug) return projects[i];
+    }
+    return null;
+  }
+
   function renderProjects() {
     var projectItems = projects
-      .map(function (project) {
+      .map(function (project, index) {
+        var number = String(index + 1);
+        if (number.length < 2) number = "0" + number;
         return (
           '<article class="project-item">' +
             '<a class="project-link" href="#proyectos/' +
@@ -64,17 +43,17 @@
             '" data-route="proyectos" data-slug="' +
               escapeHtml(project.slug) +
             '" aria-label="Ver proyecto: ' +
-              escapeHtml(project.title) +
+              escapeHtml(project.name) +
             '">' +
               '<div class="project-media">' +
                 '<div class="project-placeholder" aria-hidden="true">' +
-                  '<span class="project-index">' + escapeHtml(project.number) + "</span>" +
+                  '<span class="project-index">' + escapeHtml(number) + "</span>" +
                 "</div>" +
-                (project.image
-                  ? '<img class="project-image" src="' + escapeHtml(project.image) + '" alt="Portada de ' + escapeHtml(project.title) + '" loading="lazy">'
+                (project.cover
+                  ? '<img class="project-image" src="' + escapeHtml(project.cover) + '" alt="Portada de ' + escapeHtml(project.name) + '" loading="lazy">'
                   : "") +
                 '<div class="project-overlay">' +
-                  '<p class="project-overlay-title">' + escapeHtml(project.title) + "</p>" +
+                  '<p class="project-overlay-title">' + escapeHtml(project.name) + "</p>" +
                   '<p class="project-overlay-text">' + escapeHtml(project.description) + "</p>" +
                 "</div>" +
               "</div>" +
@@ -95,33 +74,76 @@
     );
   }
 
-    function renderAbout() {
+  function renderProjectDetail(slug) {
+    var project = getProjectBySlug(slug);
+    if (!project) {
+      return (
+        '<div class="page page-project">' +
+          '<section class="project-detail" aria-label="Proyecto no encontrado">' +
+            '<a class="back-link" href="#proyectos" data-route="proyectos">\u2190 Proyectos</a>' +
+            '<h1 class="page-title project-detail-title">Proyecto no encontrado</h1>' +
+          "</section>" +
+        "</div>"
+      );
+    }
+
+    var slides = Array.isArray(project.slides) ? project.slides : [];
+    var slidesHtml = slides.length
+      ? '<div class="project-slides">' +
+          slides
+            .map(function (src, index) {
+              var slideSrc = "projects/" + project.slug + "/slides/" + src;
+              return (
+                '<img class="project-slide" src="' + escapeHtml(slideSrc) + '" alt="' +
+                  escapeHtml(project.name) + " - diapositiva " + (index + 1) +
+                '" loading="lazy">'
+              );
+            })
+            .join("") +
+        "</div>"
+      : '<p class="project-slides-empty">Diapositivas pr\u00f3ximamente.</p>';
+
+    return (
+      '<div class="page page-project">' +
+        '<section class="project-detail" aria-label="' + escapeHtml(project.name) + '">' +
+          '<div class="project-detail-header">' +
+            '<a class="back-link" href="#proyectos" data-route="proyectos">\u2190 Proyectos</a>' +
+            '<h1 class="page-title project-detail-title">' + escapeHtml(project.name) + "</h1>" +
+            '<p class="project-detail-description">' + escapeHtml(project.description) + "</p>" +
+          "</div>" +
+          slidesHtml +
+        "</section>" +
+      "</div>"
+    );
+  }
+
+  function renderAbout() {
     return (
       '<div class="page page-about">' +
         '<section class="about-intro" aria-labelledby="about-title">' +
-          '<h1 id="about-title" class="page-title">Hola, soy Ramón Céspedes.</h1>' +
+          '<h1 id="about-title" class="page-title">Hola, soy Ram\u00f3n C\u00e9spedes.</h1>' +
         "</section>" +
         '<div class="about-layout">' +
           '<figure class="portrait">' +
             '<div class="portrait-media">' +
               '<div class="portrait-placeholder" role="img" aria-label="Retrato pendiente">' +
-                "<span>Fotografía</span>" +
+                "<span>Fotograf\u00eda</span>" +
               "</div>" +
             "</div>" +
-            '<figcaption class="portrait-caption">Ramón Céspedes - [Ciudad / Ubicación]</figcaption>' +
+            '<figcaption class="portrait-caption">Ram\u00f3n C\u00e9spedes - [Ciudad / Ubicaci\u00f3n]</figcaption>' +
           "</figure>" +
           '<div class="about-body">' +
-            '<p class="lead">Me dedico al diseño de interfaces y a mejorar la experiencia de usuario.</p>' +
+            '<p class="lead">Me dedico al dise\u00f1o de interfaces y a mejorar la experiencia de usuario.</p>' +
             '<div class="about-text">' +
-              "<p>Me gusta huir de lo genérico y buscar soluciones visuales que encuentren el equilibrio entre estética y funcionalidad. Busco que cada decisión de diseño tenga sentido dentro del producto y que exista coherencia entre lo que ofrece y cómo se presenta.</p>" +
-              "<p>Me gusta ir un poco más allá, aportando ese punto de personalidad que hace que cada diseño sea reconocible y diferente.</p>" +
-              "<p>Me motiva enfrentarme a nuevos retos de diseño, probar diferentes enfoques y seguir aprendiendo.</p>" +
+              "<p>Me gusta huir de lo gen\u00e9rico y buscar soluciones visuales que encuentren el equilibrio entre est\u00e9tica y funcionalidad. Busco que cada decisi\u00f3n de dise\u00f1o tenga sentido dentro del producto y que exista coherencia entre lo que ofrece y c\u00f3mo se presenta.</p>" +
+              "<p>Me gusta ir un poco m\u00e1s all\u00e1, aportando ese punto de personalidad que hace que cada dise\u00f1o sea reconocible y diferente.</p>" +
+              "<p>Me motiva enfrentarme a nuevos retos de dise\u00f1o, probar diferentes enfoques y seguir aprendiendo.</p>" +
             "</div>" +
             '<dl class="details">' +
-              '<dt class="detail-label">Ubicación</dt>' +
-              '<dd class="detail-value">[Ciudad, País]</dd>' +
+              '<dt class="detail-label">Ubicaci\u00f3n</dt>' +
+              '<dd class="detail-value">[Ciudad, Pa\u00eds]</dd>' +
               '<dt class="detail-label">Enfoque</dt>' +
-              '<dd class="detail-value">Diseño UI / UX</dd>' +
+              '<dd class="detail-value">Dise\u00f1o UI / UX</dd>' +
               '<dt class="detail-label">Contacto</dt>' +
               '<dd class="detail-value"><a href="mailto:tu@email.com">tu@email.com</a></dd>' +
             "</dl>" +
@@ -161,9 +183,14 @@
   }
 
   function updateTitle(route) {
-    var base = "Ramón Céspedes";
+    var base = "Ram\u00f3n C\u00e9spedes";
     var routeConfig = routes[route.name];
-    document.title = routeConfig ? base + " — " + routeConfig.title : base;
+    if (route.name === "proyectos" && route.slug) {
+      var project = getProjectBySlug(route.slug);
+      document.title = base + " - " + (project ? project.name : "Proyecto");
+      return;
+    }
+    document.title = routeConfig ? base + " - " + routeConfig.title : base;
   }
 
   function renderRoute() {
@@ -177,8 +204,12 @@
       return;
     }
 
-    var routeConfig = routes[route.name];
-    var html = routeConfig.render(route.slug);
+    var html;
+    if (route.name === "proyectos" && route.slug) {
+      html = renderProjectDetail(route.slug);
+    } else {
+      html = routes[route.name].render(route.slug);
+    }
 
     app.classList.add("is-leaving");
 
@@ -201,21 +232,21 @@
 
     if (projectLink) {
       var isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
-      if (isTouch) {
-        if (!projectLink.classList.contains("is-touch-open")) {
-          event.preventDefault();
-          var openLinks = document.querySelectorAll(".project-link.is-touch-open");
-          openLinks.forEach(function (openLink) {
-            openLink.classList.remove("is-touch-open");
-          });
-          projectLink.classList.add("is-touch-open");
-          return;
-        }
+      if (isTouch && !projectLink.classList.contains("is-touch-open")) {
+        event.preventDefault();
+        var openLinks = document.querySelectorAll(".project-link.is-touch-open");
+        openLinks.forEach(function (openLink) {
+          openLink.classList.remove("is-touch-open");
+        });
+        projectLink.classList.add("is-touch-open");
+        return;
+      }
+      if (isTouch && projectLink.classList.contains("is-touch-open")) {
         return;
       }
     } else {
-      var openLinks = document.querySelectorAll(".project-link.is-touch-open");
-      openLinks.forEach(function (openLink) {
+      var openLinksTouch = document.querySelectorAll(".project-link.is-touch-open");
+      openLinksTouch.forEach(function (openLink) {
         openLink.classList.remove("is-touch-open");
       });
     }
@@ -224,16 +255,9 @@
     if (!link) return;
 
     var routeName = link.getAttribute("data-route");
-    var slug = link.getAttribute("data-slug");
     if (!routes[routeName]) return;
 
-    if (slug) {
-      event.preventDefault();
-      if (window.location.hash !== "#proyectos") {
-        window.location.hash = "#proyectos";
-      }
-      return;
-    }
+    // Let hash navigation happen naturally for all route links.
   }
 
   function setupMenu() {
@@ -245,7 +269,7 @@
       toggle.classList.add("is-open");
       nav.classList.add("is-open");
       toggle.setAttribute("aria-expanded", "true");
-      toggle.setAttribute("aria-label", "Cerrar menú");
+      toggle.setAttribute("aria-label", "Cerrar men\u00fa");
       document.body.classList.add("nav-open");
     }
 
@@ -253,7 +277,7 @@
       toggle.classList.remove("is-open");
       nav.classList.remove("is-open");
       toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Abrir menú");
+      toggle.setAttribute("aria-label", "Abrir men\u00fa");
       document.body.classList.remove("nav-open");
     }
 
@@ -292,17 +316,66 @@
     });
   }
 
+  function normalizeProject(data, fallbackSlug) {
+    var slug = data.slug || fallbackSlug || "";
+    return {
+      slug: slug,
+      name: data.name || slug,
+      description: data.description || "",
+      cover: data.cover || "",
+      slides: Array.isArray(data.slides) ? data.slides : []
+    };
+  }
+
+  function loadProjects() {
+    if (Array.isArray(window.PROJECTS_DATA) && window.PROJECTS_DATA.length) {
+      projects = window.PROJECTS_DATA.map(function (item) {
+        return normalizeProject(item, item && item.slug);
+      });
+      return Promise.resolve();
+    }
+
+    return fetch("projects/index.json", { cache: "no-store" })
+      .then(function (response) {
+        if (!response.ok) throw new Error("Could not load projects/index.json");
+        return response.json();
+      })
+      .then(function (slugs) {
+        var list = Array.isArray(slugs) ? slugs : [];
+        return Promise.all(
+          list.map(function (slug) {
+            return fetch("projects/" + slug + "/project.json", { cache: "no-store" })
+              .then(function (response) {
+                if (!response.ok) throw new Error("Could not load project: " + slug);
+                return response.json();
+              })
+              .then(function (data) {
+                return normalizeProject(data, slug);
+              });
+          })
+        );
+      })
+      .then(function (loaded) {
+        projects = loaded;
+      })
+      .catch(function (error) {
+        console.error("Project data load failed:", error);
+        projects = [];
+      });
+  }
+
   function init() {
     setupMenu();
     document.addEventListener("click", handleDocumentClick);
     window.addEventListener("hashchange", handleHashChange);
 
-    if (!window.location.hash) {
-      window.location.hash = "#" + DEFAULT_ROUTE;
-      return;
-    }
-
-    renderRoute();
+    loadProjects().then(function () {
+      if (!window.location.hash) {
+        window.location.hash = "#" + DEFAULT_ROUTE;
+        return;
+      }
+      renderRoute();
+    });
   }
 
   if (document.readyState === "loading") {
