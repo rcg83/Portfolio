@@ -113,9 +113,6 @@
   function renderAbout() {
     return (
       '<div class="page page-about">' +
-        '<section class="about-intro" aria-labelledby="about-title">' +
-          '<h1 id="about-title" class="page-title">Hola, soy Ram\u00f3n C\u00e9spedes.</h1>' +
-        "</section>" +
         '<div class="about-layout">' +
           '<figure class="portrait">' +
             '<div class="portrait-media">' +
@@ -123,7 +120,6 @@
                 "<span>Fotograf\u00eda</span>" +
               "</div>" +
             "</div>" +
-            '<figcaption class="portrait-caption">Ram\u00f3n C\u00e9spedes - [Ciudad / Ubicaci\u00f3n]</figcaption>' +
           "</figure>" +
           '<div class="about-body">' +
             '<p class="lead">Me dedico al dise\u00f1o de interfaces y a mejorar la experiencia de usuario.</p>' +
@@ -134,11 +130,11 @@
             "</div>" +
             '<dl class="details">' +
               '<dt class="detail-label">Ubicaci\u00f3n</dt>' +
-              '<dd class="detail-value">[Ciudad, Pa\u00eds]</dd>' +
+              '<dd class="detail-value">Petrer, Espa\u00f1a</dd>' +
               '<dt class="detail-label">Enfoque</dt>' +
-              '<dd class="detail-value">Dise\u00f1o UI / UX</dd>' +
+              '<dd class="detail-value">Dise\u00f1o UI/UX &amp; Programaci\u00f3n</dd>' +
               '<dt class="detail-label">Contacto</dt>' +
-              '<dd class="detail-value"><a href="mailto:tu@email.com">tu@email.com</a></dd>' +
+              '<dd class="detail-value"><a href="https://www.linkedin.com/in/rcg83" target="_blank" rel="noopener noreferrer">linkedin.com/in/rcg83</a></dd>' +
             "</dl>" +
           "</div>" +
         "</div>" +
