@@ -13,7 +13,7 @@
   - `projects/<slug>/slides/`: presentation PNGs listed in `slides` array, rendered top-to-bottom with no spacing.
 - Design: font = Lexend (light/300) everywhere; accent `--accent: #7C90CB` used for active nav item and brand role lines.
 - Content language: portfolio/UI text in Spanish; code, folders, file names, and JSON keys in English.
-- Assets: cover images in `assets/images/` (PulpSurvival.png, MyBoard.png, GrowRead.png, BlackKing.png); slide copies live in each project's `slides/` folder.
+- Assets: `assets/images/favicon.svg` is the only file kept there; covers and slides live in each project's `slides/` folder.
 
 ## Workflow (steps)
 1. **Read before editing**: review `index.html`, `scripts/app.js`, `styles/main.css`, and relevant assets; follow existing patterns.
