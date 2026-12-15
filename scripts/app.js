@@ -53,7 +53,6 @@
                   ? '<img class="project-image" src="' + escapeHtml(encodeURI(project.cover)) + '" alt="Portada de ' + escapeHtml(project.name) + '" loading="lazy">'
                   : "") +
                 '<div class="project-overlay">' +
-                  '<p class="project-overlay-title">' + escapeHtml(project.name) + "</p>" +
                   '<p class="project-overlay-text">' + escapeHtml(project.description) + "</p>" +
                 "</div>" +
               "</div>" +

@@ -406,14 +406,6 @@ button {
   transition: opacity 320ms ease, transform 320ms ease;
 }
 
-.project-overlay-title {
-  font-family: var(--serif);
-  font-size: clamp(1.2rem, 2.1vw, 1.8rem);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  color: #f7f5f2;
-}
-
 .project-overlay-text {
   font-size: var(--text-sm);
   line-height: 1.7;
