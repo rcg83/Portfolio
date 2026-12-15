@@ -136,7 +136,7 @@ button {
 .brand {
   display: inline-flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0;
   flex-shrink: 0;
   position: relative;
   z-index: 40;
@@ -151,15 +151,15 @@ button {
 }
 
 .brand-role {
+  margin-top: 0.8rem;
   font-size: var(--text-sm);
   font-weight: 300;
   color: var(--accent);
   letter-spacing: 0.01em;
-  padding-left: 1rem;
 }
 
 .brand-role + .brand-role {
-  padding-left: 2rem;
+  margin-top: 0.05rem;
 }
 
 .menu-toggle {
