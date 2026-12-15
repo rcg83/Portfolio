@@ -11,12 +11,12 @@
   --serif: "Lexend", sans-serif;
   --sans: "Lexend", sans-serif;
 
-  --text-xs: 0.8125rem;
-  --text-sm: 0.9375rem;
-  --text-base: 1.0625rem;
-  --text-md: 1.25rem;
-  --text-lg: clamp(1.75rem, 3.2vw, 2.75rem);
-  --text-xl: clamp(2.5rem, 6vw, 4.75rem);
+  --text-xs: 0.65rem;
+  --text-sm: 0.75rem;
+  --text-base: 0.85rem;
+  --text-md: 1rem;
+  --text-lg: clamp(1.4rem, 2.6vw, 2.2rem);
+  --text-xl: clamp(2rem, 4.8vw, 3.8rem);
 
   --max-w: 1180px;
   --pad-x: clamp(1.25rem, 4vw, 3.5rem);
@@ -143,9 +143,9 @@ button {
 }
 
 .brand-name {
-  font-family: var(--sans);
-  font-size: 1rem;
-  font-weight: 300;
+  font-family: "Architects Daughter", cursive;
+  font-size: 1.5rem;
+  font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 1.2;
 }
@@ -308,7 +308,7 @@ button {
 .lead {
   margin-top: 2rem;
   max-width: 640px;
-  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  font-size: clamp(0.8rem, 1.2vw, 0.9rem);
   line-height: 1.8;
   color: var(--ink-muted);
 }
@@ -327,7 +327,7 @@ button {
 
 .intro-role {
   font-family: var(--serif);
-  font-size: clamp(2.2rem, 5.5vw, 4.25rem);
+  font-size: clamp(1.8rem, 4.4vw, 3.4rem);
   font-weight: 300;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -386,7 +386,7 @@ button {
 
 .project-index {
   font-family: var(--serif);
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.6rem, 3.2vw, 2.8rem);
   line-height: 1;
   color: #a9a5a0;
 }
@@ -408,7 +408,7 @@ button {
 
 .project-overlay-title {
   font-family: var(--serif);
-  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-size: clamp(1.2rem, 2.1vw, 1.8rem);
   line-height: 1.1;
   letter-spacing: -0.01em;
   color: #f7f5f2;
@@ -501,7 +501,7 @@ button {
 }
 
 .about-text p {
-  font-size: 1rem;
+  font-size: 0.8rem;
   line-height: 1.9;
   color: #3f3d3a;
 }
@@ -629,7 +629,7 @@ button {
   }
 
   .intro-role {
-    font-size: clamp(2rem, 10vw, 3rem);
+    font-size: clamp(1.6rem, 8vw, 2.4rem);
   }
 
   .project-list {
