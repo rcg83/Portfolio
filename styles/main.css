@@ -135,31 +135,53 @@ button {
 
 .brand {
   display: inline-flex;
-  flex-direction: column;
-  gap: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
   flex-shrink: 0;
   position: relative;
   z-index: 40;
 }
 
-.brand-name {
-  font-family: "Architects Daughter", cursive;
-  font-size: 1.5rem;
+.brand-mark {
+  font-family: "Permanent Marker", cursive;
+  font-size: 4.6rem;
   font-weight: 400;
+  line-height: 0.85;
+  color: var(--ink-muted);
+  letter-spacing: -0.02em;
+  transform: translateY(-0.3rem);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem !important;
+}
+
+.brand-name {
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 300;
   letter-spacing: 0.01em;
-  line-height: 1.2;
+  line-height: 1 !important;
+  color: var(--ink-muted);
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 .brand-role {
-  margin-top: 0.8rem;
+  margin: 0 !important;
+  padding: 0 !important;
   font-size: 0.9375rem;
   font-weight: 300;
   color: var(--accent);
   letter-spacing: 0.01em;
+  line-height: 1 !important;
 }
 
 .brand-role + .brand-role {
-  margin-top: 0.05rem;
+  margin-top: 0 !important;
 }
 
 .menu-toggle {
@@ -539,6 +561,10 @@ button {
 @media (max-width: 680px) {
   :root {
     --header-h: 76px;
+  }
+
+  .brand-mark {
+    font-size: 4.5rem;
   }
 
   .site-header {
