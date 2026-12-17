@@ -120,11 +120,10 @@
             "</div>" +
           "</figure>" +
           '<div class="about-body">' +
-            '<p class="lead">Me dedico al dise\u00f1o de interfaces y a mejorar la experiencia de usuario.</p>' +
+            '<p class="lead">Soy dise\u00f1ador UI/UX, trabajo en desarrollo frontend y tambi\u00e9n creo aplicaciones con Unity, combinando dise\u00f1o y programaci\u00f3n para dar forma a productos digitales.</p>' +
             '<div class="about-text">' +
-              "<p>Me gusta huir de lo gen\u00e9rico y buscar soluciones visuales que encuentren el equilibrio entre est\u00e9tica y funcionalidad. Busco que cada decisi\u00f3n de dise\u00f1o tenga sentido dentro del producto y que exista coherencia entre lo que ofrece y c\u00f3mo se presenta.</p>" +
-              "<p>Me gusta ir un poco m\u00e1s all\u00e1, aportando ese punto de personalidad que hace que cada dise\u00f1o sea reconocible y diferente.</p>" +
-              "<p>Me motiva enfrentarme a nuevos retos de dise\u00f1o, probar diferentes enfoques y seguir aprendiendo.</p>" +
+              "<p>Disfruto cuidando los detalles, buscando soluciones que se alejen de lo gen\u00e9rico y encontrando el equilibrio entre est\u00e9tica y funcionalidad. Creo que cada decisi\u00f3n debe tener un prop\u00f3sito y contribuir a la coherencia y personalidad del producto.</p>" +
+              "<p>Los nuevos retos, la experimentaci\u00f3n y la posibilidad de explorar diferentes enfoques son lo que me impulsa a seguir creciendo. Siempre busco aprender, ampliar mis habilidades y descubrir nuevas formas de llevar cada proyecto un paso m\u00e1s all\u00e1.</p>" +
             "</div>" +
             '<dl class="details">' +
               '<dt class="detail-label">Ubicaci\u00f3n</dt>' +
