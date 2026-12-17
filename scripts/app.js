@@ -116,9 +116,7 @@
         '<div class="about-layout">' +
           '<figure class="portrait">' +
             '<div class="portrait-media">' +
-              '<div class="portrait-placeholder" role="img" aria-label="Retrato pendiente">' +
-                "<span>Fotograf\u00eda</span>" +
-              "</div>" +
+              '<img class="portrait-image" src="assets/images/AboutMePortrait.png" alt="Retrato de Ram\u00f3n C\u00e9spedes" loading="lazy">' +
             "</div>" +
           "</figure>" +
           '<div class="about-body">' +
