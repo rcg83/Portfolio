@@ -7,7 +7,7 @@ window.PROJECTS_DATA = [
     "slides": [
       "01 Portada.png",
       "02.png",
-      "3.png",
+      "03 Mi función.png",
       "A.png",
       "A1.png",
       "A2.png",
@@ -28,8 +28,7 @@ window.PROJECTS_DATA = [
       "C5.png",
       "D Futuro.png",
       "D1.png",
-      "D2.png",
-      "E Contacto.png"
+      "D2.png"
     ]
   },
   {
@@ -45,6 +44,7 @@ window.PROJECTS_DATA = [
       "A1.png",
       "A2.png",
       "A3.png",
+      "A4.png",
       "A5.png",
       "B.png",
       "B1.png",
@@ -60,8 +60,7 @@ window.PROJECTS_DATA = [
       "C5.png",
       "D Futuro.png",
       "D1.png",
-      "D2.png",
-      "E Contacto.png"
+      "D2.png"
     ]
   },
   {
@@ -71,7 +70,27 @@ window.PROJECTS_DATA = [
     "cover": "projects/booksai/slides/01 Portada.png",
     "slides": [
       "01 Portada.png",
-      "02.png"
+      "02.png",
+      "03 Mi función.png",
+      "A.png",
+      "A1.png",
+      "A2.png",
+      "A3.png",
+      "A4.png",
+      "B.png",
+      "B1.png",
+      "B2.png",
+      "B3.png",
+      "B4.png",
+      "B4-1.png",
+      "C Refinando el diseño.png",
+      "C1.png",
+      "C2.png",
+      "C4.png",
+      "C5.png",
+      "D Futuro.png",
+      "D1.png",
+      "D2.png"
     ]
   },
   {
@@ -81,7 +100,8 @@ window.PROJECTS_DATA = [
     "cover": "projects/blackking/slides/01 Portada.png",
     "slides": [
       "01 Portada.png",
-      "02.png"
+      "02.png",
+      "03 Mi función.png"
     ]
   }
 ];
