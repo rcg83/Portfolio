@@ -177,9 +177,14 @@
     var projectNameEl = document.getElementById("nav-project-name");
     if (projectsLink && projectNameEl) {
       if (projectName) {
-        projectsLink.textContent = "Proyectos:";
+        projectsLink.textContent = "Proyectos";
         projectNameEl.textContent = projectName;
         projectNameEl.hidden = false;
+        var colonEl = document.getElementById("nav-project-colon");
+        if (colonEl) {
+          colonEl.hidden = false;
+          colonEl.classList.add("is-active");
+        }
         projectNameEl.removeAttribute("aria-hidden");
         projectNameEl.classList.add("is-active");
         projectNameEl.setAttribute("aria-current", "location");
@@ -187,6 +192,11 @@
         projectsLink.textContent = "Proyectos";
         projectNameEl.textContent = "";
         projectNameEl.hidden = true;
+        var colonElInactive = document.getElementById("nav-project-colon");
+        if (colonElInactive) {
+          colonElInactive.hidden = true;
+          colonElInactive.classList.remove("is-active");
+        }
         projectNameEl.setAttribute("aria-hidden", "true");
         projectNameEl.classList.remove("is-active");
         projectNameEl.removeAttribute("aria-current");
