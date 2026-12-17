@@ -132,7 +132,7 @@
               '<dt class="detail-label">Enfoque</dt>' +
               '<dd class="detail-value">Dise\u00f1o UI/UX &amp; Programaci\u00f3n</dd>' +
               '<dt class="detail-label">Curr\u00edculum</dt>' +
-              '<dd class="detail-value"><a href="documents/cv.pdf" target="_blank" rel="noopener">Ver CV (PDF)</a></dd>' +
+              '<dd class="detail-value"><a href="assets/documents/cv.pdf" target="_blank" rel="noopener">Ver CV (PDF)</a></dd>' +
               '<dt class="detail-label">Contacto</dt>' +
               '<dd class="detail-value"><a href="https://www.linkedin.com/in/rcg83" target="_blank" rel="noopener noreferrer">linkedin.com/in/rcg83</a></dd>' +
             "</dl>" +
